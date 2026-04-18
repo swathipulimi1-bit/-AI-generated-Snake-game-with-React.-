@@ -1,0 +1,6 @@
+{
+  "name": "NEURAL_SERPENT v1.0",
+  "description": "Glitch interface combining organic movement (snake) with synthesized waveforms (music player).",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

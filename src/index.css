@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@theme {
+  --font-mono: 'VT323', monospace;
+  --color-cyan: #00ffff;
+  --color-magenta: #ff00ff;
+  --color-dark: #050505;
+}
+
+body {
+  background-color: var(--color-dark);
+  color: var(--color-cyan);
+  font-family: var(--font-mono);
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+/* Glitch Art Animations */
+@keyframes glitch-anim {
+  0% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, -2px); }
+  60% { clip-path: inset(5% 0 80% 0); transform: translate(2px, 2px); }
+  80% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, -2px); }
+  100% { clip-path: inset(20% 0 20% 0); transform: translate(2px, 2px); }
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: var(--color-cyan);
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-dark);
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--color-magenta);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--color-cyan);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.screen-tear {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 255, 0.05) 3px,
+    rgba(255, 0, 255, 0.05) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+  animation: scanlines 10s linear infinite;
+}
+
+@keyframes scanlines {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
+}
+
+/* Hard borders and neon glow */
+.neon-border {
+  border: 2px solid var(--color-cyan);
+  box-shadow: 0 0 10px var(--color-cyan), inset 0 0 10px var(--color-cyan);
+}
+
+.neon-border-magenta {
+  border: 2px solid var(--color-magenta);
+  box-shadow: 0 0 10px var(--color-magenta), inset 0 0 10px var(--color-magenta);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+  border-left: 1px solid var(--color-cyan);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-magenta);
+}
